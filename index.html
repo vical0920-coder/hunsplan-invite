@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HUN'S PLAN · 초대장</title>
+<meta name="description" content="12월 11일 밤 9시, 단 한 명의 승자를 가리는 동기 송년회 두뇌 서바이벌">
+<meta property="og:title" content="HUN'S PLAN · 훈스플랜 초대장">
+<meta property="og:description" content="12월 11일(금) 밤 9시 · 자자행궁 · 12명의 동기, 단 한 명의 승자">
+<meta name="theme-color" content="#07070a">
+<script src="config.js"></script>
+<style>
+  :root {
+    --bg: #07070a;
+    --panel: rgba(255,255,255,0.035);
+    --line: rgba(255,255,255,0.10);
+    --text: #f2efe8;
+    --muted: #9a958c;
+    --red: #e0242f;
+    --red-glow: rgba(224,36,47,0.55);
+    --gold: #d9b45a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    min-height: 100vh;
+    display: flex; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 40% at 50% 0%, rgba(224,36,47,0.22), transparent 70%),
+      radial-gradient(40% 30% at 50% 100%, rgba(217,180,90,0.08), transparent 70%);
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent);
+  }
+  main { position: relative; z-index: 1; width: 100%; max-width: 440px; }
+
+  .eyebrow {
+    text-align: center; font-size: 11px; letter-spacing: .38em; color: var(--muted);
+    text-transform: uppercase; margin-top: 8px;
+  }
+  .emblem { display: flex; justify-content: center; margin: 26px 0 18px; }
+  .emblem svg { width: 128px; height: 128px; filter: drop-shadow(0 0 24px var(--red-glow)); animation: pulse 3.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { filter: drop-shadow(0 0 40px var(--red-glow)); transform: scale(1.03); } }
+
+  h1 {
+    text-align: center; font-weight: 900; line-height: 1;
+    font-size: clamp(44px, 14vw, 62px); letter-spacing: .02em;
+  }
+  h1 .apos { color: var(--red); }
+  .kr {
+    text-align: center; margin-top: 10px; font-size: 15px; letter-spacing: .6em;
+    color: var(--gold); padding-left: .6em;
+  }
+  .tagline {
+    text-align: center; margin: 26px auto 0; font-size: 15px; line-height: 1.75; color: #d8d3ca;
+  }
+  .tagline b { color: var(--text); }
+
+  .countdown {
+    margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .unit {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 0 10px; text-align: center;
+  }
+  .unit .num {
+    font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .unit .lbl { margin-top: 6px; font-size: 10px; letter-spacing: .25em; color: var(--muted); }
+  .unit.sec .num { color: var(--red); }
+
+  .cta { margin-top: 16px; }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    padding: 17px 0; border-radius: 12px; font-size: 16px; font-weight: 800; letter-spacing: .08em;
+    border: 1px solid var(--line); color: var(--muted); background: transparent; cursor: default;
+  }
+  .btn.open {
+    color: #fff; border-color: transparent; cursor: pointer;
+    background: linear-gradient(180deg, #ef3340, #b5141e);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 10px 30px -8px var(--red-glow);
+    animation: glow 1.6s ease-in-out infinite;
+  }
+  @keyframes glow { 50% { box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, 0 10px 44px -4px var(--red-glow); } }
+  .cta-note { margin-top: 10px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .card {
+    margin-top: 28px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 6px 20px;
+  }
+  .row { display: flex; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .k { width: 52px; flex: none; font-size: 12px; letter-spacing: .15em; color: var(--muted); padding-top: 2px; }
+  .row .v { font-size: 15px; line-height: 1.55; }
+  .row .v small { display: block; color: var(--muted); font-size: 13px; }
+  .row a { color: var(--gold); text-decoration: none; font-size: 13px; }
+
+  h2 {
+    margin-top: 34px; font-size: 12px; letter-spacing: .38em; color: var(--muted);
+    text-align: center; font-weight: 600;
+  }
+  .rules { margin-top: 14px; display: grid; gap: 8px; }
+  .rule {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .rule .ic { flex: none; width: 26px; height: 26px; }
+  .rule .t { font-size: 14px; font-weight: 700; }
+  .rule .d { margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .prize {
+    margin-top: 26px; text-align: center; padding: 22px 16px; border-radius: 16px;
+    border: 1px solid rgba(217,180,90,0.35);
+    background: linear-gradient(180deg, rgba(217,180,90,0.10), rgba(217,180,90,0.02));
+  }
+  .prize .l { font-size: 11px; letter-spacing: .35em; color: var(--gold); }
+  .prize .a { margin-top: 8px; font-size: 30px; font-weight: 900; }
+  .prize .a span { color: var(--gold); }
+  .prize .s { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .bring { margin-top: 26px; text-align: center; font-size: 13px; color: #cfc9bf; line-height: 1.9; }
+  .bring b { color: var(--text); }
+  footer { margin-top: 34px; text-align: center; font-size: 10.5px; color: #5f5b55; line-height: 1.7; }
+
+  .reveal { opacity: 0; transform: translateY(10px); animation: in .7s ease forwards; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow reveal">2026 · 동기 송년회 · Invitation</p>
+
+  <div class="emblem reveal" style="animation-delay:.1s">
+    <!-- 피스 문양: 육각 보석 + H -->
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff4a55"/><stop offset="1" stop-color="#7a0a12"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3d78e"/><stop offset="1" stop-color="#a8822f"/>
+        </linearGradient>
+      </defs>
+      <polygon points="60,6 107,33 107,87 60,114 13,87 13,33" fill="none" stroke="url(#g2)" stroke-width="2"/>
+      <polygon points="60,16 98,38 98,82 60,104 22,82 22,38" fill="url(#g1)"/>
+      <polygon points="60,16 98,38 60,60 22,38" fill="rgba(255,255,255,0.14)"/>
+      <polygon points="60,60 98,82 60,104" fill="rgba(0,0,0,0.25)"/>
+      <path d="M45 40 V80 M75 40 V80 M45 60 H75" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <h1 class="reveal" style="animation-delay:.2s">HUN<span class="apos">'</span>S PLAN</h1>
+  <p class="kr reveal" style="animation-delay:.3s">훈스플랜</p>
+
+  <p class="tagline reveal" style="animation-delay:.4s">
+    12명의 동기, 하나의 피스.<br>
+    협력하고, 의심하고, 배신하라.<br>
+    <b>마지막 테이블에 남는 단 한 명.</b>
+  </p>
+
+  <section class="countdown reveal" style="animation-delay:.5s" aria-live="polite">
+    <div class="unit"><div class="num" id="d">--</div><div class="lbl">DAYS</div></div>
+    <div class="unit"><div class="num" id="h">--</div><div class="lbl">HOURS</div></div>
+    <div class="unit"><div class="num" id="m">--</div><div class="lbl">MIN</div></div>
+    <div class="unit sec"><div class="num" id="s">--</div><div class="lbl">SEC</div></div>
+  </section>
+
+  <div class="cta reveal" style="animation-delay:.55s">
+    <a class="btn" id="enter" aria-disabled="true">🔒 게임 시작 전</a>
+    <p class="cta-note" id="cta-note">카운트다운이 끝나면 입장 버튼이 열립니다.</p>
+  </div>
+
+  <section class="card reveal" style="animation-delay:.6s">
+    <div class="row"><div class="k">일시</div><div class="v">2026년 12월 11일 (금)<br>밤 9시 정각 게임 시작</div></div>
+    <div class="row"><div class="k">장소</div><div class="v"><span id="venue-name"></span><small id="venue-addr"></small><a id="map" target="_blank" rel="noopener">지도 열기 →</a></div></div>
+    <div class="row"><div class="k">인원</div><div class="v">12명 · 탈락 없음 · 끝까지 전원 플레이</div></div>
+  </section>
+
+  <h2 class="reveal" style="animation-delay:.65s">RULES</h2>
+  <section class="rules reveal" style="animation-delay:.7s">
+    <div class="rule">
+      <svg class="ic" viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#e0242f"/></svg>
+      <div><div class="t">피스가 곧 점수이자 돈</div><div class="d">5개의 피스로 시작합니다. 힌트를 사고, 거래하고, 걸 수 있습니다. 쓸수록 약해지고, 아끼면 기회를 놓칩니다.</div></div>
+    </div>
+    <div class="rule">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4" fill="none" stroke="#d9b45a" stroke-width="2"/><circle cx="16" cy="9" r="4" fill="none" stroke="#d9b45a" stroke-width="2"/><path d="M2 21c1-4 4-6 6-6s5 2 6 6M10 21c1-4 4-6 6-6s5 2 6 6" stroke="#d9b45a" stroke-width="2" fill="none"/></svg>
+      <div><div class="t">매 판 바뀌는 2인 1팀</div><div class="d">메인매치마다 짝이 무작위로 바뀝니다. 오늘의 동료가 내일의 적.</div></div>
+    </div>
+    <div class="rule">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="#9a958c" stroke-width="2"/><path d="M9 3v18M15 3v18" stroke="#9a958c" stroke-width="2"/></svg>
+      <div><div class="t">하위권은 감옥으로</div><div class="d">메인매치 하위 팀은 감옥매치로. 나머지는 그들의 운명에 피스를 겁니다.</div></div>
+    </div>
+    <div class="rule">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.6 4.6L18.2 21 12 17.3 5.8 21l1.8-7.1L2 9.3l7.4-.4z" fill="none" stroke="#e0242f" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div><div class="t">히든 미션</div><div class="d">입장과 동시에 당신만 아는 비밀 미션 2개가 주어집니다.</div></div>
+    </div>
+  </section>
+
+  <section class="prize reveal" style="animation-delay:.75s">
+    <div class="l">PRIZE</div>
+    <div class="a">우승 상금 최대 <span>7만원</span></div>
+    <div class="s">기본 2만원에서 시작해, 상금 미션을 달성할 때마다 올라갑니다.<br>특별상 6개 별도.</div>
+  </section>
+
+  <p class="bring reveal" style="animation-delay:.8s">
+    준비물 — <b>완충된 스마트폰</b>, 그리고 <b>아무도 믿지 않는 마음</b>
+  </p>
+
+  <footer>
+    본 행사는 넷플릭스 《데블스 플랜》에서 영감을 받은 비공식·비상업 파티 게임입니다.
+  </footer>
+</main>
+
+<script>
+(function () {
+  var cfg = window.HUNSPLAN_INVITE || {};
+  var start = new Date(cfg.START_AT || "2026-12-11T21:00:00+09:00").getTime();
+  var forceOpen = new URLSearchParams(location.search).get("open") === "1";
+
+  document.getElementById("venue-name").textContent = cfg.VENUE_NAME || "";
+  document.getElementById("venue-addr").textContent = cfg.VENUE_ADDR || "";
+  document.getElementById("map").href =
+    "https://map.naver.com/p/search/" + encodeURIComponent((cfg.VENUE_ADDR || "") + " " + (cfg.VENUE_NAME || ""));
+
+  var el = { d: byId("d"), h: byId("h"), m: byId("m"), s: byId("s") };
+  var btn = byId("enter"), note = byId("cta-note");
+  function byId(i) { return document.getElementById(i); }
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function openGate() {
+    el.d.textContent = el.h.textContent = el.m.textContent = el.s.textContent = "00";
+    if (cfg.ENTRY_URL) {
+      btn.className = "btn open";
+      btn.textContent = "입장하기";
+      btn.href = cfg.ENTRY_URL;
+      btn.removeAttribute("aria-disabled");
+      note.textContent = "현장 핫스팟에 연결된 상태에서 눌러주세요.";
+    } else {
+      btn.className = "btn";
+      btn.textContent = "⏳ 입장 준비 중";
+      note.textContent = "현장 화면의 QR 코드를 스캔해 입장하세요.";
+    }
+  }
+
+  function tick() {
+    var diff = start - Date.now();
+    if (forceOpen || diff <= 0) { openGate(); return true; }
+    var t = Math.floor(diff / 1000);
+    el.d.textContent = pad(Math.floor(t / 86400));
+    el.h.textContent = pad(Math.floor(t % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(t % 3600 / 60));
+    el.s.textContent = pad(t % 60);
+    return false;
+  }
+
+  if (!tick()) {
+    var timer = setInterval(function () { if (tick()) clearInterval(timer); }, 250);
+  }
+})();
+</script>
+</body>
+</html>

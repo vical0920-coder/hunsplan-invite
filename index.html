@@ -132,6 +132,62 @@
   .bring b { color: var(--text); }
   footer { margin-top: 34px; text-align: center; font-size: 10.5px; color: #5f5b55; line-height: 1.7; }
 
+
+  /* 엠블럼 상호작용 */
+  .emblem { position: relative; flex-direction: column; align-items: center; }
+  .gem-btn { position: relative; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; border-radius: 50%; }
+  .gem-btn:focus { outline: none; }
+  .gem-btn svg { display: block; transition: filter .3s; }
+  .gem-btn.hit svg { animation: hit .42s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes hit { 0% { transform: scale(1); } 25% { transform: scale(.86) rotate(-6deg); } 60% { transform: scale(1.08) rotate(4deg); } 100% { transform: scale(1) rotate(0); } }
+  .gem-btn[data-lv="1"] svg { filter: drop-shadow(0 0 30px rgba(224,36,47,.7)); }
+  .gem-btn[data-lv="2"] svg { filter: drop-shadow(0 0 38px rgba(224,36,47,.8)); }
+  .gem-btn[data-lv="3"] svg { filter: drop-shadow(0 0 46px rgba(255,80,90,.9)); }
+  .gem-btn[data-lv="4"] svg { filter: drop-shadow(0 0 56px rgba(255,120,120,1)); animation: shiver .12s linear infinite; }
+  @keyframes shiver { 0%,100% { transform: translate(0,0); } 25% { transform: translate(1px,-1px); } 75% { transform: translate(-1px,1px); } }
+  .cracks path { stroke-dasharray: 80; stroke-dashoffset: 80; opacity: 0; transition: stroke-dashoffset .35s ease, opacity .2s; }
+  .gem-btn[data-lv="1"] .c1, .gem-btn[data-lv="2"] .c1, .gem-btn[data-lv="3"] .c1, .gem-btn[data-lv="4"] .c1, .gem-btn[data-lv="5"] .c1,
+  .gem-btn[data-lv="2"] .c2, .gem-btn[data-lv="3"] .c2, .gem-btn[data-lv="4"] .c2, .gem-btn[data-lv="5"] .c2,
+  .gem-btn[data-lv="3"] .c3, .gem-btn[data-lv="4"] .c3, .gem-btn[data-lv="5"] .c3,
+  .gem-btn[data-lv="4"] .c4, .gem-btn[data-lv="5"] .c4,
+  .gem-btn[data-lv="5"] .c5 { stroke-dashoffset: 0; opacity: .9; }
+  .gem-btn.broken svg { animation: burst .9s ease forwards; }
+  @keyframes burst { 0% { transform: scale(1); } 30% { transform: scale(1.25); filter: drop-shadow(0 0 80px #fff) brightness(2); } 100% { transform: scale(1); filter: drop-shadow(0 0 40px rgba(217,180,90,.9)); } }
+  .ripple { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+  .ripple.go { animation: ripple .6s ease-out; }
+  @keyframes ripple { from { box-shadow: 0 0 0 0 rgba(255,90,100,.55); } to { box-shadow: 0 0 0 46px rgba(255,90,100,0); } }
+  .sparks { position: absolute; left: 50%; top: 64px; width: 0; height: 0; pointer-events: none; }
+  .spark { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 1px; background: #ff5a64; transform: rotate(45deg); animation: fly .7s ease-out forwards; }
+  .spark.g { background: #e8c46d; }
+  @keyframes fly { to { transform: translate(var(--x), var(--y)) rotate(200deg) scale(.2); opacity: 0; } }
+  .gem-hint { text-align: center; min-height: 18px; margin-top: -6px; font-size: 12px; letter-spacing: .2em; color: #7d776d; transition: opacity .3s; }
+
+  .secret { margin-top: 22px; overflow: hidden; }
+  .secret-in { border: 1px solid rgba(217,180,90,.5); border-radius: 16px; padding: 20px 18px; text-align: center;
+    background: radial-gradient(120% 120% at 50% 0%, rgba(217,180,90,.16), rgba(217,180,90,.02)); animation: drop .7s cubic-bezier(.2,1.2,.4,1); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+  .secret-l { font-size: 11px; letter-spacing: .4em; color: var(--gold); }
+  .secret-t { margin-top: 10px; font-size: 15px; font-weight: 700; min-height: 22px; }
+  .cipher { margin: 16px 0 12px; display: flex; justify-content: center; gap: 8px; }
+  .cipher span { font-family: ui-monospace, Menlo, monospace; font-size: 18px; font-weight: 800; color: var(--gold);
+    border: 1px solid rgba(217,180,90,.45); border-radius: 8px; padding: 8px 10px; background: rgba(0,0,0,.35); }
+  .secret-s { font-size: 12.5px; color: #cfc9bf; line-height: 1.75; }
+  .secret-s b { color: var(--gold); }
+  .muted2 { color: var(--muted); }
+
+  /* 게임 예고 */
+  .teasers { margin-top: 14px; display: grid; gap: 8px; }
+  .teaser { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .teaser .dd { flex: none; width: 46px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .05em; color: var(--muted);
+    border-right: 1px solid var(--line); padding-right: 12px; }
+  .teaser .nm { font-size: 16px; font-weight: 800; letter-spacing: .02em; }
+  .teaser .tl { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+  .teaser.locked .nm { color: #3d3a35; letter-spacing: -1px; }
+  .teaser.open { border-color: rgba(224,36,47,.45); }
+  .teaser.open .dd { color: var(--red); }
+  .teaser.open .nm { animation: unmask .9s ease; }
+  @keyframes unmask { 0% { filter: blur(8px); opacity: 0; } 100% { filter: none; opacity: 1; } }
+
   .reveal { opacity: 0; transform: translateY(10px); animation: in .7s ease forwards; }
   @keyframes in { to { opacity: 1; transform: none; } }
 </style>
@@ -141,6 +197,7 @@
   <p class="eyebrow reveal">2026 · 동기 송년회 · Invitation</p>
 
   <div class="emblem reveal" style="animation-delay:.1s">
+    <button id="gem" class="gem-btn" aria-label="엠블럼">
     <!-- 피스 문양: 육각 보석 + H -->
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <defs>
@@ -156,8 +213,20 @@
       <polygon points="60,16 98,38 60,60 22,38" fill="rgba(255,255,255,0.14)"/>
       <polygon points="60,60 98,82 60,104" fill="rgba(0,0,0,0.25)"/>
       <path d="M45 40 V80 M75 40 V80 M45 60 H75" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <g class="cracks" stroke="#fff6d8" stroke-width="1.6" fill="none" stroke-linecap="round">
+        <path class="c1" d="M60 16 L57 30 L63 38 L58 50"/>
+        <path class="c2" d="M98 44 L86 50 L88 60 L76 66"/>
+        <path class="c3" d="M24 74 L36 70 L34 60 L44 54"/>
+        <path class="c4" d="M60 104 L64 92 L56 84 L62 72"/>
+        <path class="c5" d="M30 40 L42 46 L50 42 L60 60 L72 50 L84 56 L94 74"/>
+      </g>
     </svg>
+    <span class="ripple"></span>
+    </button>
+    <div class="sparks" id="sparks"></div>
   </div>
+  <p class="gem-hint" id="gem-hint"></p>
+
 
   <h1 class="reveal" style="animation-delay:.2s">HUN<span class="apos">'</span>S PLAN</h1>
   <p class="kr reveal" style="animation-delay:.3s">훈스플랜</p>
@@ -167,6 +236,18 @@
     협력하고, 의심하고, 배신하라.<br>
     <b>마지막 테이블에 남는 단 한 명.</b>
   </p>
+  <section class="secret" id="secret" hidden>
+    <div class="secret-in">
+      <div class="secret-l">SECRET</div>
+      <p class="secret-t" id="secret-t"></p>
+      <div class="cipher">
+        <span>1-5</span><span>1-6</span><span>2-9</span><span>2-10</span>
+      </div>
+      <p class="secret-s">위 세 줄의 문장 속에 숨어 있다.<br>띄어쓰기와 문장부호는 세지 않는다.<br>
+      당일 입장할 때 이 암호를 입력하면 <b>피스 +1</b>.<br>
+      <span class="muted2">이 비밀을 누구에게 알려줄지는 당신의 선택.</span></p>
+    </div>
+  </section>
 
   <section class="countdown reveal" style="animation-delay:.5s" aria-live="polite">
     <div class="unit"><div class="num" id="d">--</div><div class="lbl">DAYS</div></div>
@@ -186,6 +267,9 @@
     <div class="row"><div class="k">인원</div><div class="v">12명 · 탈락 없음 · 끝까지 전원 플레이</div></div>
   </section>
 
+  <h2 class="reveal" style="animation-delay:.62s">UPCOMING MATCHES</h2>
+  <section class="teasers reveal" style="animation-delay:.64s" id="teasers"></section>
+
   <h2 class="reveal" style="animation-delay:.65s">RULES</h2>
   <section class="rules reveal" style="animation-delay:.7s">
     <div class="rule">
@@ -202,7 +286,7 @@
     </div>
     <div class="rule">
       <svg class="ic" viewBox="0 0 24 24"><path d="M12 2l2.6 6.9L22 9.3l-5.6 4.6L18.2 21 12 17.3 5.8 21l1.8-7.1L2 9.3l7.4-.4z" fill="none" stroke="#e0242f" stroke-width="2" stroke-linejoin="round"/></svg>
-      <div><div class="t">히든 미션</div><div class="d">입장과 동시에 당신만 아는 비밀 미션 2개가 주어집니다.</div></div>
+      <div><div class="t">히든 미션</div><div class="d">게임 도중, 당신만 아는 비밀 미션이 주어집니다.<br>언제 올지는 아무도 모릅니다.</div></div>
     </div>
   </section>
 
@@ -225,7 +309,7 @@
 (function () {
   var cfg = window.HUNSPLAN_INVITE || {};
   var start = new Date(cfg.START_AT || "2026-12-11T21:00:00+09:00").getTime();
-  var forceOpen = new URLSearchParams(location.search).get("open") === "1";
+  var forceOpen = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get("open") === "1";
 
   document.getElementById("venue-name").textContent = cfg.VENUE_NAME || "";
   document.getElementById("venue-addr").textContent = cfg.VENUE_ADDR || "";
@@ -266,6 +350,80 @@
   if (!tick()) {
     var timer = setInterval(function () { if (tick()) clearInterval(timer); }, 250);
   }
+})();
+
+// ---------- 게임 예고 (날짜가 되면 공개) ----------
+(function () {
+  var dec = function (b) { return decodeURIComponent(escape(atob(b))); };
+  var enc = function (t) { return btoa(unescape(encodeURIComponent(t))); };
+  // 이름/한 줄 소개는 소스 보기 스포일러 방지를 위해 인코딩해 둔다
+  var T = [
+    { at: "2026-12-08T00:00:00+09:00", d: "D-3", n: "66y06rGw7Jq0IDEz", l: "7Jis66as64qUIOyInOqwhCwg64SY7LmY6rKMIOunjOuToCDsnpDqsIAg65ag7JWI64qU64ukLg==" },
+    { at: "2026-12-09T00:00:00+09:00", d: "D-2", n: "7Z6I65OgIOybjOuTnA==", l: "64uo7Ja0IO2VmOuCmCwg6re4IOyCrOydtOydmCDqsbDrpqwu" },
+    { at: "2026-12-10T00:00:00+09:00", d: "D-1", n: "66+47Iqk7YSw66asIOqxsOuemOyGjA==", l: "6rec7LmZ7J2EIOyVhOuKlCDsnpDqsIAg64+I7J2EIOuyiOuLpC4=" }
+  ];
+  var q = new URLSearchParams(location.search);
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var all = local && (q.get("open") === "1" || q.get("teaser") === "all");
+  var box = document.getElementById("teasers");
+  function draw() {
+    var t = Date.now();
+    box.innerHTML = T.map(function (x) {
+      var open = all || t >= new Date(x.at).getTime();
+      if (!open) {
+        return '<div class="teaser locked"><div class="dd">' + x.d + '</div><div><div class="nm">■■■ ■■</div><div class="tl">' + x.d + ' 0시에 공개</div></div></div>';
+      }
+      return '<div class="teaser open"><div class="dd">' + x.d + '</div><div><div class="nm">' + dec(x.n) + '</div><div class="tl">' + dec(x.l) + '</div></div></div>';
+    }).join("");
+  }
+  draw();
+  setInterval(function () {
+    var before = box.querySelectorAll(".open").length;
+    var t = Date.now(), n = T.filter(function (x) { return all || t >= new Date(x.at).getTime(); }).length;
+    if (n !== before) draw();
+  }, 15000);
+})();
+
+// ---------- 엠블럼 시크릿 ----------
+(function () {
+  var btn = document.getElementById("gem"), hint = document.getElementById("gem-hint");
+  var sparks = document.getElementById("sparks"), secret = document.getElementById("secret");
+  var ripple = btn.querySelector(".ripple");
+  var lv = 0, NEED = 5;
+  var hints = ["", "…?", "금이 갔다.", "안에서 무언가 빛난다.", "한 번만 더."];
+  function burst(n, gold) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("i");
+      var a = Math.random() * Math.PI * 2, r = 50 + Math.random() * (gold ? 90 : 40);
+      s.className = "spark" + (gold && Math.random() > .4 ? " g" : "");
+      s.style.setProperty("--x", Math.cos(a) * r + "px");
+      s.style.setProperty("--y", Math.sin(a) * r + "px");
+      sparks.appendChild(s);
+      setTimeout(function (el) { el.remove(); }, 800, s);
+    }
+  }
+  function type(el, text) {
+    var i = 0;
+    (function step() { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, 45); })();
+  }
+  btn.addEventListener("click", function () {
+    if (lv >= NEED) { btn.classList.remove("hit"); void btn.offsetWidth; btn.classList.add("hit"); burst(6, true); return; }
+    lv++;
+    btn.dataset.lv = lv;
+    btn.classList.remove("hit"); void btn.offsetWidth; btn.classList.add("hit");
+    ripple.classList.remove("go"); void ripple.offsetWidth; ripple.classList.add("go");
+    burst(4 + lv * 2, false);
+    if (navigator.vibrate) navigator.vibrate(lv < NEED ? 15 + lv * 6 : [30, 40, 80]);
+    hint.textContent = hints[lv] || "";
+    if (lv >= NEED) {
+      btn.classList.add("broken");
+      burst(36, true);
+      hint.textContent = "";
+      secret.hidden = false;
+      type(document.getElementById("secret-t"), "피스가 깨지며, 암호가 드러났다.");
+      setTimeout(function () { secret.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350);
+    }
+  });
 })();
 </script>
 </body>

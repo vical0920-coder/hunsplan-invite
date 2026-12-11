@@ -3,7 +3,7 @@
 // 예: "http://172.20.10.3:8000/play"
 window.HUNSPLAN_INVITE = {
   START_AT: "2026-12-11T21:00:00+09:00",
-  ENTRY_URL: "",
+  ENTRY_URL: "http://172.30.1.32:8000/play",
   VENUE_NAME: "자자행궁",
   VENUE_ADDR: "수원시 팔달구 북수동 210-1 3층",
 };
